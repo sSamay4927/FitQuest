@@ -1,0 +1,126 @@
+/**
+ * Users Seed Data
+ * Admin and sample users
+ */
+
+const users = [
+    {
+        username: 'admin',
+        email: 'admin@fitquest.com',
+        password: 'Admin123!',
+        firstName: 'Quest',
+        lastName: 'Master',
+        gender: 'other',
+        fitnessLevel: 'advanced',
+        primaryGoal: 'maintenance',
+        role: 'admin',
+        retroProfile: {
+            characterClass: 'Mage',
+            level: 50,
+            xp: 0,
+            xpToNextLevel: 10000,
+            stats: { STR: 50, DEX: 50, END: 50, VIT: 50 },
+            unlockedLocations: ['strength_forest', 'cardio_canyon', 'yoga_valley', 'nutrition_town', 'recovery_springs', 'boss_mountain'],
+            currentLocation: 'boss_mountain',
+        },
+        badges: [
+            { name: 'Quest Master', icon: '👑', description: 'Administrator of FIT QUEST' },
+            { name: 'All-Seeing Eye', icon: '👁️', description: 'Has access to all realms' },
+        ],
+        subscription: {
+            tier: 'coach',
+            startDate: new Date('2024-01-01'),
+            endDate: new Date('2099-12-31'),
+        },
+    },
+    {
+        username: 'warrior_demo',
+        email: 'warrior@fitquest.com',
+        password: 'Demo123!',
+        firstName: 'Demo',
+        lastName: 'Warrior',
+        gender: 'male',
+        fitnessLevel: 'intermediate',
+        primaryGoal: 'muscle_gain',
+        bodyMetrics: [{
+            weight: 80,
+            height: 180,
+            bodyFat: 15,
+            measurements: { chest: 100, waist: 82, arms: 35 },
+        }],
+        retroProfile: {
+            characterClass: 'Warrior',
+            level: 10,
+            xp: 450,
+            xpToNextLevel: 800,
+            stats: { STR: 18, DEX: 12, END: 14, VIT: 13 },
+            unlockedLocations: ['strength_forest', 'cardio_canyon'],
+            currentLocation: 'strength_forest',
+        },
+        badges: [
+            { name: 'New Adventurer', icon: '🎮', description: 'Started the FIT QUEST journey' },
+            { name: 'Iron Will', icon: '💪', description: 'Completed 10 strength workouts' },
+        ],
+        currentStreak: 7,
+        longestStreak: 14,
+    },
+    {
+        username: 'ninja_demo',
+        email: 'ninja@fitquest.com',
+        password: 'Demo123!',
+        firstName: 'Demo',
+        lastName: 'Ninja',
+        gender: 'female',
+        fitnessLevel: 'advanced',
+        primaryGoal: 'weight_loss',
+        bodyMetrics: [{
+            weight: 62,
+            height: 165,
+            bodyFat: 22,
+            measurements: { chest: 88, waist: 68, arms: 28 },
+        }],
+        retroProfile: {
+            characterClass: 'Ninja',
+            level: 15,
+            xp: 200,
+            xpToNextLevel: 1200,
+            stats: { STR: 14, DEX: 25, END: 20, VIT: 16 },
+            unlockedLocations: ['strength_forest', 'cardio_canyon', 'yoga_valley'],
+            currentLocation: 'cardio_canyon',
+        },
+        badges: [
+            { name: 'New Adventurer', icon: '🎮', description: 'Started the FIT QUEST journey' },
+            { name: 'Speed Demon', icon: '⚡', description: 'Completed 20 HIIT workouts' },
+            { name: 'Streak Master', icon: '🔥', description: 'Maintained a 30-day streak' },
+        ],
+        currentStreak: 21,
+        longestStreak: 35,
+    },
+    {
+        username: 'monk_demo',
+        email: 'monk@fitquest.com',
+        password: 'Demo123!',
+        firstName: 'Demo',
+        lastName: 'Monk',
+        gender: 'other',
+        fitnessLevel: 'intermediate',
+        primaryGoal: 'maintenance',
+        retroProfile: {
+            characterClass: 'Monk',
+            level: 8,
+            xp: 300,
+            xpToNextLevel: 600,
+            stats: { STR: 12, DEX: 16, END: 14, VIT: 18 },
+            unlockedLocations: ['strength_forest', 'yoga_valley'],
+            currentLocation: 'yoga_valley',
+        },
+        badges: [
+            { name: 'New Adventurer', icon: '🎮', description: 'Started the FIT QUEST journey' },
+            { name: 'Inner Peace', icon: '🧘', description: 'Completed 15 yoga sessions' },
+        ],
+        currentStreak: 5,
+        longestStreak: 12,
+    },
+];
+
+module.exports = users;
