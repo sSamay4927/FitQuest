@@ -1,0 +1,483 @@
+/**
+ * Global Styles - Retro Gaming Theme
+ * Base styles, resets, and CRT effects
+ */
+
+@import './variables.css';
+@import './animations.css';
+
+/* === CSS RESET === */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 20px;
+    /* 125% of default 16px for better readability */
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-retro);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* CRT Scanline Effect (optional - toggle in settings) */
+body.crt-effect::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.1) 0px,
+            rgba(0, 0, 0, 0.1) 1px,
+            transparent 1px,
+            transparent 2px);
+}
+
+/* === TYPOGRAPHY === */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-pixel);
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: var(--space-4);
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: var(--text-2xl);
+    text-shadow: 4px 4px 0 var(--color-black);
+}
+
+h2 {
+    font-size: var(--text-xl);
+    text-shadow: 3px 3px 0 var(--color-black);
+}
+
+h3 {
+    font-size: var(--text-lg);
+    text-shadow: 2px 2px 0 var(--color-black);
+}
+
+h4,
+h5,
+h6 {
+    font-size: var(--text-base);
+}
+
+p {
+    margin-bottom: var(--space-4);
+}
+
+a {
+    color: var(--text-link);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--text-link-hover);
+    text-decoration: underline;
+}
+
+strong,
+b {
+    font-weight: bold;
+    color: var(--text-accent);
+}
+
+/* === LISTS === */
+ul,
+ol {
+    padding-left: var(--space-6);
+    margin-bottom: var(--space-4);
+}
+
+li {
+    margin-bottom: var(--space-2);
+}
+
+/* === IMAGES === */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    /* Pixel art rendering */
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* === FORM ELEMENTS === */
+input,
+textarea,
+select,
+button {
+    font-family: var(--font-retro);
+    font-size: var(--text-lg);
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: var(--pixel-size) solid var(--border-color);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-glow-blue);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* === BUTTONS === */
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* === SCROLLBAR (Retro Style - Golden) === */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a2e;
+    border: 2px solid #16213e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ffdd33 0%, #f0a500 100%);
+    border: 2px solid #16213e;
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ffe066 0%, #ffdd33 100%);
+    box-shadow: 0 0 10px rgba(255, 221, 51, 0.5);
+}
+
+::-webkit-scrollbar-corner {
+    background: #1a1a2e;
+}
+
+/* === SELECTION === */
+::selection {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* === UTILITY CLASSES === */
+
+/* Text Colors */
+.text-primary {
+    color: var(--text-primary);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-accent {
+    color: var(--text-accent);
+}
+
+.text-success {
+    color: var(--color-success);
+}
+
+.text-danger {
+    color: var(--color-danger);
+}
+
+.text-warning {
+    color: var(--color-warning);
+}
+
+.text-info {
+    color: var(--color-info);
+}
+
+/* Text Alignment */
+.text-left {
+    text-align: left;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* Display */
+.d-none {
+    display: none;
+}
+
+.d-block {
+    display: block;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.d-grid {
+    display: grid;
+}
+
+.d-inline {
+    display: inline;
+}
+
+.d-inline-block {
+    display: inline-block;
+}
+
+/* Flexbox */
+.flex-row {
+    flex-direction: row;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.justify-start {
+    justify-content: flex-start;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.align-start {
+    align-items: flex-start;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.align-end {
+    align-items: flex-end;
+}
+
+.gap-1 {
+    gap: var(--space-1);
+}
+
+.gap-2 {
+    gap: var(--space-2);
+}
+
+.gap-3 {
+    gap: var(--space-3);
+}
+
+.gap-4 {
+    gap: var(--space-4);
+}
+
+.gap-5 {
+    gap: var(--space-5);
+}
+
+/* Spacing */
+.m-0 {
+    margin: 0;
+}
+
+.m-auto {
+    margin: auto;
+}
+
+.p-0 {
+    padding: 0;
+}
+
+.mb-2 {
+    margin-bottom: var(--space-2);
+}
+
+.mb-4 {
+    margin-bottom: var(--space-4);
+}
+
+.mb-6 {
+    margin-bottom: var(--space-6);
+}
+
+.mt-4 {
+    margin-top: var(--space-4);
+}
+
+.mt-6 {
+    margin-top: var(--space-6);
+}
+
+.px-4 {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+}
+
+.py-4 {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+}
+
+.p-4 {
+    padding: var(--space-4);
+}
+
+/* Width */
+.w-full {
+    width: 100%;
+}
+
+.w-auto {
+    width: auto;
+}
+
+/* Font */
+.font-pixel {
+    font-family: var(--font-pixel);
+}
+
+.font-retro {
+    font-family: var(--font-retro);
+}
+
+/* === CONTAINER === */
+.container {
+    width: 100%;
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 var(--space-3);
+    }
+}
+
+/* === PIXEL CARD === */
+.pixel-card {
+    background-color: var(--bg-card);
+    border: var(--pixel-size) solid var(--border-color);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-pixel);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pixel-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-pixel-lg);
+}
+
+/* === PIXEL BORDER === */
+.pixel-border {
+    border: var(--pixel-size) solid var(--color-white);
+    box-shadow: var(--shadow-pixel);
+}
+
+/* === GLOW EFFECTS === */
+.glow-blue {
+    box-shadow: var(--shadow-glow-blue);
+}
+
+.glow-green {
+    box-shadow: var(--shadow-glow-green);
+}
+
+.glow-purple {
+    box-shadow: var(--shadow-glow-purple);
+}
+
+.glow-yellow {
+    box-shadow: var(--shadow-glow-yellow);
+}
+
+/* === VISUALLY HIDDEN (Accessibility) === */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* === ROOT APP CONTAINER === */
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    padding: var(--space-6) 0;
+}

@@ -1,0 +1,155 @@
+/**
+ * CSS Variables - Retro Gaming Theme
+ * NES-style color palette and design tokens
+ */
+
+:root {
+  /* === RETRO COLOR PALETTE (NES Style) === */
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  --color-health-red: #FF0000;
+  --color-health-red-dark: #CC0000;
+  --color-stamina-green: #00FF00;
+  --color-stamina-green-dark: #00CC00;
+  --color-energy-blue: #0088FF;
+  --color-energy-blue-dark: #0066CC;
+  --color-special-purple: #FF00FF;
+  --color-xp-yellow: #FFFF00;
+  --color-xp-gold: #FFD700;
+  --color-coin-gold: #F0A000;
+
+  /* Extended Retro Palette */
+  --color-retro-cyan: #00FFFF;
+  --color-retro-orange: #FF8800;
+  --color-retro-pink: #FF88AA;
+  --color-retro-gray: #888888;
+  --color-retro-dark-gray: #444444;
+  --color-retro-light-gray: #CCCCCC;
+
+  /* CRT Screen Effect Colors */
+  --color-crt-green: #00FF41;
+  --color-crt-amber: #FFB000;
+  --color-crt-scanline: rgba(0, 0, 0, 0.1);
+
+  /* === SEMANTIC COLORS === */
+  --color-primary: var(--color-energy-blue);
+  --color-primary-dark: var(--color-energy-blue-dark);
+  --color-secondary: var(--color-special-purple);
+  --color-success: var(--color-stamina-green);
+  --color-success-dark: var(--color-stamina-green-dark);
+  --color-danger: var(--color-health-red);
+  --color-danger-dark: var(--color-health-red-dark);
+  --color-warning: var(--color-xp-yellow);
+  --color-info: var(--color-retro-cyan);
+
+  /* === BACKGROUND COLORS === */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a2e;
+  --bg-tertiary: #16213e;
+  --bg-card: #0f0f23;
+  --bg-card-hover: #1a1a3e;
+  --bg-input: #0a0a1a;
+  --bg-overlay: rgba(0, 0, 0, 0.85);
+
+  /* === TEXT COLORS === */
+  --text-primary: var(--color-white);
+  --text-secondary: var(--color-retro-light-gray);
+  --text-muted: var(--color-retro-gray);
+  --text-accent: var(--color-xp-yellow);
+  --text-link: var(--color-retro-cyan);
+  --text-link-hover: var(--color-energy-blue);
+
+  /* === BORDER COLORS === */
+  --border-color: var(--color-retro-dark-gray);
+  --border-color-light: var(--color-retro-gray);
+  --border-pixel: 4px solid var(--color-white);
+
+  /* === TYPOGRAPHY === */
+  --font-pixel: 'Press Start 2P', cursive;
+  --font-retro: 'VT323', monospace;
+  --font-mono: 'Courier New', monospace;
+
+  /* Font Sizes */
+  --text-xs: 0.625rem;   /* 10px */
+  --text-sm: 0.75rem;    /* 12px */
+  --text-base: 0.875rem; /* 14px */
+  --text-lg: 1rem;       /* 16px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 2rem;      /* 32px */
+  --text-4xl: 2.5rem;    /* 40px */
+
+  /* === SPACING (8px grid for pixel-perfect) === */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-8: 3rem;      /* 48px */
+  --space-10: 4rem;     /* 64px */
+  --space-12: 5rem;     /* 80px */
+
+  /* === PIXEL BORDERS === */
+  --pixel-size: 4px;
+  --border-radius-none: 0;
+  --border-radius-pixel: 0;  /* Keep sharp corners for retro look */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+
+  /* === SHADOWS (Retro style - no soft shadows) === */
+  --shadow-pixel: 4px 4px 0 var(--color-black);
+  --shadow-pixel-sm: 2px 2px 0 var(--color-black);
+  --shadow-pixel-lg: 6px 6px 0 var(--color-black);
+  --shadow-glow-blue: 0 0 20px rgba(0, 136, 255, 0.5);
+  --shadow-glow-green: 0 0 20px rgba(0, 255, 0, 0.5);
+  --shadow-glow-purple: 0 0 20px rgba(255, 0, 255, 0.5);
+  --shadow-glow-yellow: 0 0 20px rgba(255, 255, 0, 0.5);
+
+  /* === Z-INDEX === */
+  --z-dropdown: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+  --z-tooltip: 400;
+
+  /* === TRANSITIONS === */
+  --transition-fast: 0.1s ease;
+  --transition-base: 0.2s ease;
+  --transition-slow: 0.3s ease;
+
+  /* === CONTAINER WIDTHS === */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+
+  /* === HEALTH/XP BAR DIMENSIONS === */
+  --bar-height: 24px;
+  --bar-height-sm: 16px;
+  --bar-chunk-width: 12px;
+}
+
+/* === LIGHT THEME OVERRIDE === */
+[data-theme="light"] {
+  --bg-primary: #f0f0e8;
+  --bg-secondary: #e8e8d8;
+  --bg-tertiary: #d8d8c8;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8f8f0;
+  --bg-input: #ffffff;
+  --bg-overlay: rgba(255, 255, 255, 0.9);
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #444444;
+  --text-muted: #666666;
+  --text-accent: #b8860b;
+  --text-link: #0066cc;
+  --text-link-hover: #0088ff;
+
+  --border-color: #cccccc;
+  --border-color-light: #dddddd;
+
+  --shadow-pixel: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  --shadow-pixel-sm: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
