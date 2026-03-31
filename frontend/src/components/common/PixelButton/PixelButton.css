@@ -1,0 +1,185 @@
+/**
+ * PixelButton Styles
+ * Retro gaming button with pixel-perfect design
+ */
+
+.pixel-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-pixel);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    transition: transform 0.1s ease;
+}
+
+.pixel-button__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    border: 4px solid var(--color-black);
+    transition: transform 0.1s ease;
+}
+
+.pixel-button__shadow {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-black);
+    z-index: 1;
+}
+
+.pixel-button:active:not(.pixel-button--disabled) .pixel-button__content {
+    transform: translate(2px, 2px);
+}
+
+.pixel-button:active:not(.pixel-button--disabled) .pixel-button__shadow {
+    transform: translate(-2px, -2px);
+}
+
+/* === VARIANTS === */
+
+/* Primary */
+.pixel-button--primary .pixel-button__content {
+    background-color: var(--color-energy-blue);
+    color: var(--color-white);
+}
+
+.pixel-button--primary:hover:not(.pixel-button--disabled) .pixel-button__content {
+    background-color: var(--color-energy-blue-dark);
+}
+
+/* Secondary */
+.pixel-button--secondary .pixel-button__content {
+    background-color: var(--color-special-purple);
+    color: var(--color-white);
+}
+
+.pixel-button--secondary:hover:not(.pixel-button--disabled) .pixel-button__content {
+    background-color: #cc00cc;
+}
+
+/* Success */
+.pixel-button--success .pixel-button__content {
+    background-color: var(--color-stamina-green);
+    color: var(--color-black);
+}
+
+.pixel-button--success:hover:not(.pixel-button--disabled) .pixel-button__content {
+    background-color: var(--color-stamina-green-dark);
+}
+
+/* Danger */
+.pixel-button--danger .pixel-button__content {
+    background-color: var(--color-health-red);
+    color: var(--color-white);
+}
+
+.pixel-button--danger:hover:not(.pixel-button--disabled) .pixel-button__content {
+    background-color: var(--color-health-red-dark);
+}
+
+/* Warning */
+.pixel-button--warning .pixel-button__content {
+    background-color: var(--color-xp-yellow);
+    color: var(--color-black);
+}
+
+.pixel-button--warning:hover:not(.pixel-button--disabled) .pixel-button__content {
+    background-color: var(--color-xp-gold);
+}
+
+/* Ghost */
+.pixel-button--ghost .pixel-button__content {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.pixel-button--ghost:hover:not(.pixel-button--disabled) .pixel-button__content {
+    background-color: var(--bg-card-hover);
+    border-color: var(--color-primary);
+}
+
+.pixel-button--ghost .pixel-button__shadow {
+    background-color: var(--border-color);
+}
+
+/* === SIZES === */
+
+.pixel-button--small .pixel-button__content {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+}
+
+.pixel-button--small .pixel-button__shadow {
+    bottom: -3px;
+    right: -3px;
+}
+
+.pixel-button--medium .pixel-button__content {
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--text-sm);
+}
+
+.pixel-button--large .pixel-button__content {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-base);
+}
+
+.pixel-button--large .pixel-button__shadow {
+    bottom: -5px;
+    right: -5px;
+}
+
+/* === STATES === */
+
+.pixel-button--full {
+    width: 100%;
+}
+
+.pixel-button--full .pixel-button__content {
+    width: 100%;
+}
+
+.pixel-button--disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.pixel-button--disabled .pixel-button__content {
+    background-color: var(--color-retro-gray) !important;
+}
+
+/* === ICON === */
+
+.pixel-button__icon {
+    font-size: 1.2em;
+}
+
+/* === LOADER === */
+
+.pixel-button__loader {
+    animation: pixel-spin 1s steps(8) infinite;
+}
+
+@keyframes pixel-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
