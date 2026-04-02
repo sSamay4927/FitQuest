@@ -1,0 +1,36 @@
+.hero-animation-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Behind the content inside the parent */
+    overflow: hidden;
+    background-color: #1e1b24; /* Fallback background color */
+    border-radius: 16px; /* Soft edges since it's just a block now */
+}
+
+.hero-animation-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This makes sure the canvas covers the whole container, preserving aspect ratio */
+    image-rendering: pixelated; 
+    opacity: 0.95; /* Brighter canvas */
+}
+
+/* Overlay gradient to keep focus on text and blend into bottom sections */
+.hero-animation-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(13, 13, 13, 0.7) 0%, /* Darker on the left where title text is */
+        rgba(13, 13, 13, 0.2) 60%, /* Much lighter in the middle where character mainly is */
+        rgba(13, 13, 13, 0.5) 100%
+    );
+    pointer-events: none;
+    z-index: 1; /* Above canvas, below hero content */
+}
