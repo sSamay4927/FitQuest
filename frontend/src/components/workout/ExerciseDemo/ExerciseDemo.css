@@ -1,0 +1,150 @@
+/* ExerciseDemo Component Styles */
+
+.exercise-demo {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--card-bg, #1a1a2e);
+    border: 2px solid var(--border-color, rgba(255, 255, 255, 0.08));
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exercise-demo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Sizes */
+.exercise-demo--small {
+    width: 80px;
+    height: 80px;
+}
+
+.exercise-demo--medium {
+    width: 160px;
+    height: 160px;
+}
+
+.exercise-demo--large {
+    width: 280px;
+    height: 280px;
+}
+
+.exercise-demo--full {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1;
+}
+
+/* GIF */
+.exercise-demo__gif {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.exercise-demo__gif--loaded {
+    opacity: 1;
+}
+
+/* Skeleton loading */
+.exercise-demo__skeleton {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--card-bg, #1a1a2e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exercise-demo__skeleton-pulse {
+    width: 40%;
+    height: 40%;
+    border-radius: 50%;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.05) 0%,
+            rgba(255, 255, 255, 0.1) 50%,
+            rgba(255, 255, 255, 0.05) 100%);
+    animation: demoPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes demoPulse {
+
+    0%,
+    100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Name overlay */
+.exercise-demo__overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    pointer-events: none;
+}
+
+.exercise-demo__name {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Fallback (emoji) */
+.exercise-demo--fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+}
+
+.exercise-demo__emoji {
+    font-size: 2.5em;
+    line-height: 1;
+}
+
+.exercise-demo--small .exercise-demo__emoji {
+    font-size: 1.8em;
+}
+
+.exercise-demo--large .exercise-demo__emoji {
+    font-size: 4em;
+}
+
+.exercise-demo__label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    padding: 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}

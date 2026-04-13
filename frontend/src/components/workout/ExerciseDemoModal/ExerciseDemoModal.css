@@ -1,0 +1,192 @@
+/* ExerciseDemoModal Styles */
+
+.demo-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.demo-modal-content {
+    background: var(--card-bg, #1a1a2e);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 520px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+/* Scrollbar styling */
+.demo-modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.demo-modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.demo-modal-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+/* Header */
+.demo-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.demo-modal-header__icon {
+    font-size: 1.4em;
+    line-height: 1;
+}
+
+.demo-modal-header__title {
+    flex: 1;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: capitalize;
+}
+
+.demo-modal-close {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.demo-modal-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+/* Body (GIF area) */
+.demo-modal-body {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.demo-modal-body .exercise-demo {
+    border-radius: 12px;
+}
+
+/* Muscle Tags */
+.demo-modal-muscles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 20px 12px;
+}
+
+.demo-modal-muscle-tag {
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Sections */
+.demo-modal-section {
+    padding: 12px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.demo-modal-section__title {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.demo-modal-instructions {
+    margin: 0;
+    padding-left: 20px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.demo-modal-instructions li {
+    margin-bottom: 4px;
+}
+
+.demo-modal-tips {
+    margin: 0;
+    padding-left: 20px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.demo-modal-tips li {
+    margin-bottom: 4px;
+}
+
+/* Footer */
+.demo-modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    justify-content: center;
+}
+
+.demo-modal-footer__btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    border: none;
+    padding: 10px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+}
+
+.demo-modal-footer__btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    .demo-modal-overlay {
+        padding: 10px;
+    }
+
+    .demo-modal-content {
+        max-height: 95vh;
+    }
+
+    .demo-modal-header__title {
+        font-size: 1rem;
+    }
+}
