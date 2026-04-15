@@ -1,0 +1,383 @@
+.nutrition-page {
+    padding: var(--space-4) 0;
+}
+
+.nutrition-title {
+    text-align: center;
+    font-size: var(--text-2xl);
+    color: var(--color-xp-yellow);
+    margin-bottom: var(--space-5);
+}
+
+/* Dashboard Row - Side by Side */
+.nutrition-dashboard-row {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    align-items: stretch;
+}
+
+/* Macro Dashboard */
+.macro-dashboard {
+    flex: 1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+    align-items: center;
+}
+
+.calories-ring {
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.calories-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.calories-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.calories-current {
+    display: block;
+    font-family: var(--font-pixel);
+    font-size: var(--text-xl);
+    color: var(--color-xp-yellow);
+}
+
+.calories-goal {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.calories-label {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.macro-bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.macro-bar__header {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-1);
+}
+
+.macro-bar__track {
+    height: 16px;
+    background-color: var(--bg-input);
+    border: 2px solid var(--border-color);
+}
+
+.macro-bar__fill {
+    height: 100%;
+}
+
+.water-tracker {
+    text-align: center;
+}
+
+.water-label {
+    display: block;
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    margin-bottom: var(--space-2);
+}
+
+.water-glasses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    justify-content: center;
+    margin-bottom: var(--space-2);
+}
+
+.water-glass {
+    font-size: 1.2rem;
+    opacity: 0.3;
+}
+
+.water-glass--filled {
+    opacity: 1;
+}
+
+/* Meals Grid */
+.meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-5);
+}
+
+.meal-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.meal-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.meal-icon {
+    font-size: 2rem;
+}
+
+.meal-info {
+    flex: 1;
+}
+
+.meal-name {
+    font-size: var(--text-base);
+    margin: 0;
+}
+
+.meal-time {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.meal-calories {
+    font-family: var(--font-pixel);
+    font-size: var(--text-sm);
+    color: var(--color-xp-yellow);
+}
+
+.meal-foods {
+    flex: 1;
+    min-height: 60px;
+}
+
+.meal-empty {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+    padding: var(--space-3);
+}
+
+.food-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    background-color: var(--bg-input);
+    border-bottom: 1px solid var(--border-color);
+    font-size: var(--text-sm);
+}
+
+.food-name {
+    flex: 1;
+}
+
+.food-cals {
+    color: var(--text-muted);
+}
+
+.food-remove {
+    background: none;
+    border: none;
+    color: var(--color-health-red);
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal);
+    padding: var(--space-4);
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-title {
+    font-size: var(--text-lg);
+    color: var(--color-xp-yellow);
+    margin-bottom: var(--space-4);
+}
+
+.search-box {
+    margin-bottom: var(--space-4);
+}
+
+.search-status {
+    color: var(--text-muted);
+    text-align: center;
+    padding: var(--space-2);
+}
+
+.search-results {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: var(--space-4);
+}
+
+.search-result {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.search-result:hover {
+    background-color: var(--bg-input);
+}
+
+.search-result__icon {
+    font-size: 1.5rem;
+}
+
+.search-result__info {
+    flex: 1;
+}
+
+.search-result__name {
+    display: block;
+}
+
+.search-result__brand {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.search-result__cals {
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    color: var(--color-xp-yellow);
+}
+
+.quick-add {
+    margin-bottom: var(--space-4);
+}
+
+.quick-add h4 {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+}
+
+.quick-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.quick-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+}
+
+/* Popular Foods Chips */
+.popular-foods {
+    margin-bottom: var(--space-4);
+}
+
+.popular-foods__title {
+    font-size: var(--text-sm);
+    color: var(--color-xp-yellow);
+    margin-bottom: var(--space-2);
+}
+
+.popular-foods__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.popular-food-chip {
+    padding: var(--space-1) var(--space-3);
+    background: var(--bg-input);
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    font-size: var(--text-xs);
+    transition: all var(--transition-fast);
+}
+
+.popular-food-chip:hover {
+    border-color: var(--color-xp-yellow);
+    background: rgba(255, 221, 51, 0.1);
+}
+
+/* Search Results Title */
+.search-results__title {
+    font-size: var(--text-sm);
+    color: var(--color-energy-blue);
+    margin-bottom: var(--space-2);
+}
+
+/* Template Edit Form */
+.template-edit {
+    margin-bottom: var(--space-4);
+}
+
+.template-edit__title {
+    font-size: var(--text-sm);
+    color: var(--color-special-purple);
+    margin-bottom: var(--space-3);
+}
+
+.template-edit__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+/* Form Field with Label */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.form-label {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .nutrition-dashboard-row {
+        flex-direction: column;
+    }
+
+    .macro-dashboard {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .calories-ring {
+        margin: 0 auto;
+    }
+}

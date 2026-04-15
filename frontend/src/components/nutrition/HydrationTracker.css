@@ -1,0 +1,311 @@
+/**
+ * HydrationTracker Styles - Compact Version
+ * Retro gaming themed water glass visualization
+ */
+
+.hydration {
+    background: linear-gradient(135deg, rgba(0, 150, 255, 0.1) 0%, rgba(0, 100, 200, 0.05) 100%);
+    width: 200px;
+    flex-shrink: 0;
+}
+
+.hydration--compact {
+    padding: var(--space-3);
+}
+
+.hydration__header {
+    margin-bottom: var(--space-2);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px dashed rgba(0, 150, 255, 0.3);
+}
+
+.hydration__title {
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    color: var(--color-energy-blue);
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+}
+
+.hydration__icon {
+    font-size: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Main Content - Vertical layout */
+.hydration__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+/* Glass Container */
+.hydration__glass-container {
+    position: relative;
+}
+
+.hydration__glass {
+    width: 60px;
+    height: 100px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0 0 20px 20px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow:
+        inset 0 0 15px rgba(0, 150, 255, 0.1),
+        0 0 10px rgba(0, 150, 255, 0.1);
+}
+
+/* Water Level */
+.hydration__water {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.7s ease-out;
+}
+
+.hydration__water--low {
+    background: linear-gradient(180deg, #00bfff 0%, #0080ff 100%);
+}
+
+.hydration__water--medium {
+    background: linear-gradient(180deg, #00d4ff 0%, #00a0ff 100%);
+}
+
+.hydration__water--high {
+    background: linear-gradient(180deg, #40e0d0 0%, #00bfff 100%);
+}
+
+.hydration__water--full {
+    background: linear-gradient(180deg, #00ff88 0%, #00d4aa 100%);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+/* Wave Effect */
+.hydration__wave {
+    position: absolute;
+    top: -5px;
+    left: -10%;
+    width: 120%;
+    height: 10px;
+    background: inherit;
+    opacity: 0.6;
+    border-radius: 50%;
+    animation: wave 2s ease-in-out infinite;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: translateX(0) scaleY(1);
+    }
+
+    50% {
+        transform: translateX(-5%) scaleY(1.2);
+    }
+}
+
+.hydration__water-percent {
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* Glass Reflection */
+.hydration__reflection {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 3px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+}
+
+/* Goal Badge */
+.hydration__goal-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+}
+
+/* Success Animation */
+.hydration__success {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    color: var(--color-energy-blue);
+    text-shadow: 0 0 10px rgba(0, 150, 255, 0.8);
+    white-space: nowrap;
+}
+
+/* Controls */
+.hydration__controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.hydration__stats {
+    text-align: center;
+}
+
+.hydration__stats-value {
+    font-family: var(--font-pixel);
+    font-size: var(--text-base);
+    color: var(--color-energy-blue);
+    text-shadow: 0 0 10px rgba(0, 150, 255, 0.5);
+}
+
+.hydration__stats-unit {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.hydration__stats-goal {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+/* Amount Selector */
+.hydration__amount-selector {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    background: rgba(0, 0, 0, 0.3);
+    padding: var(--space-1);
+    border: 2px solid var(--border-color);
+    width: 100%;
+}
+
+.hydration__amount-btn {
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.hydration__amount-btn:hover:not(:disabled) {
+    border-color: var(--color-energy-blue);
+    background: rgba(0, 150, 255, 0.1);
+}
+
+.hydration__amount-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.hydration__amount-display {
+    flex: 1;
+    text-align: center;
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    color: var(--text-primary);
+}
+
+/* Add Button */
+.hydration__add-btn {
+    width: 100%;
+    padding: var(--space-2);
+    background: linear-gradient(180deg, #00bfff 0%, #0080ff 100%);
+    border: 3px solid #00d4ff;
+    color: var(--color-white);
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    transition: all var(--transition-fast);
+    box-shadow:
+        3px 3px 0 rgba(0, 0, 0, 0.5),
+        0 0 10px rgba(0, 150, 255, 0.3);
+}
+
+.hydration__add-btn:hover {
+    background: linear-gradient(180deg, #40e0ff 0%, #00a0ff 100%);
+    transform: translate(-1px, -1px);
+    box-shadow:
+        4px 4px 0 rgba(0, 0, 0, 0.5),
+        0 0 15px rgba(0, 150, 255, 0.5);
+}
+
+/* Reset Button */
+.hydration__reset-btn {
+    width: 100%;
+    padding: var(--space-1);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.hydration__reset-btn:hover {
+    color: var(--color-health-red);
+}
+
+/* Footer Progress */
+.hydration__footer {
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 2px dashed rgba(0, 150, 255, 0.3);
+}
+
+.hydration__progress-bar {
+    height: 6px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.hydration__progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00bfff 0%, #00ff88 100%);
+    transition: width 1s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hydration {
+        width: 100%;
+    }
+
+    .hydration__content {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .hydration__controls {
+        width: auto;
+    }
+}
