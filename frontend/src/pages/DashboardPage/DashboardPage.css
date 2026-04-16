@@ -1,0 +1,250 @@
+.dashboard {
+    padding: var(--space-4) 0;
+}
+
+/* Header */
+.dashboard__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.dashboard__title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+}
+
+.dashboard__username {
+    color: var(--color-xp-yellow);
+}
+
+.dashboard__subtitle {
+    color: var(--text-secondary);
+}
+
+.dashboard__character {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    background-color: var(--bg-card);
+    padding: var(--space-3) var(--space-4);
+    border: 4px solid var(--border-color);
+}
+
+.dashboard__character-icon {
+    font-size: 2.5rem;
+}
+
+.dashboard__character-class {
+    font-family: var(--font-pixel);
+    font-size: var(--text-sm);
+    color: var(--color-special-purple);
+}
+
+/* XP Section */
+.dashboard__xp-section {
+    margin-bottom: var(--space-6);
+}
+
+.dashboard__xp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+}
+
+.dashboard__level-badge {
+    font-family: var(--font-pixel);
+    font-size: var(--text-sm);
+    color: var(--color-xp-yellow);
+    background-color: rgba(255, 255, 0, 0.1);
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid var(--color-xp-yellow);
+}
+
+.dashboard__xp-text {
+    font-family: var(--font-retro);
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+}
+
+.dashboard__xp-bar {
+    height: 24px;
+    background-color: var(--bg-input);
+    border: 4px solid var(--border-color);
+    overflow: hidden;
+}
+
+.dashboard__xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-stamina-green) 0%, var(--color-xp-yellow) 100%);
+}
+
+/* Stats Grid */
+.dashboard__stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.dashboard__stat-card {
+    text-align: center;
+    padding: var(--space-5);
+}
+
+.dashboard__stat-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: var(--space-2);
+}
+
+.dashboard__stat-value {
+    font-family: var(--font-pixel);
+    font-size: var(--text-2xl);
+    color: var(--stat-color);
+    display: block;
+    margin-bottom: var(--space-1);
+}
+
+.dashboard__stat-label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Section Title */
+.dashboard__section-title {
+    font-size: var(--text-base);
+    color: var(--color-xp-yellow);
+    margin-bottom: var(--space-4);
+}
+
+/* Character Stats */
+.dashboard__character-stats {
+    margin-bottom: var(--space-6);
+}
+
+.dashboard__stats-bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.dashboard__stat-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.dashboard__stat-name {
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    width: 40px;
+    color: var(--text-secondary);
+}
+
+.dashboard__stat-bar-container {
+    flex: 1;
+    height: 16px;
+    background-color: var(--bg-input);
+    border: 2px solid var(--border-color);
+}
+
+.dashboard__stat-bar-fill {
+    height: 100%;
+    background-color: var(--color-stamina-green);
+}
+
+.dashboard__stat-bar-fill[data-stat="STR"] {
+    background-color: var(--color-health-red);
+}
+
+.dashboard__stat-bar-fill[data-stat="DEX"] {
+    background-color: var(--color-special-purple);
+}
+
+.dashboard__stat-bar-fill[data-stat="END"] {
+    background-color: var(--color-energy-blue);
+}
+
+.dashboard__stat-bar-fill[data-stat="VIT"] {
+    background-color: var(--color-stamina-green);
+}
+
+.dashboard__stat-number {
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    width: 30px;
+    text-align: right;
+    color: var(--text-primary);
+}
+
+/* Quick Actions */
+.dashboard__actions {
+    margin-bottom: var(--space-6);
+}
+
+.dashboard__actions-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+/* Daily Quest */
+.dashboard__daily-quest {}
+
+.dashboard__quest-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.dashboard__quest-icon {
+    font-size: 2.5rem;
+}
+
+.dashboard__quest-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.dashboard__quest-title {
+    font-family: var(--font-pixel);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.dashboard__quest-desc {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+.dashboard__quest-reward {
+    background-color: rgba(255, 215, 0, 0.1);
+    border: 2px solid var(--color-xp-gold);
+    padding: var(--space-2) var(--space-3);
+}
+
+.dashboard__quest-xp {
+    font-family: var(--font-pixel);
+    font-size: var(--text-sm);
+    color: var(--color-xp-gold);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dashboard__header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dashboard__stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
