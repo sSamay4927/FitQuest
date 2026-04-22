@@ -1,0 +1,189 @@
+.pricing-page {
+    padding: var(--space-6) 0;
+}
+
+.pricing-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.pricing-title {
+    font-size: var(--text-2xl);
+    color: var(--color-xp-yellow);
+    margin-bottom: var(--space-2);
+}
+
+.pricing-subtitle {
+    color: var(--text-secondary);
+}
+
+/* Current Plan */
+.current-plan {
+    text-align: center;
+    margin-bottom: var(--space-6);
+    position: relative;
+}
+
+.current-plan__badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-stamina-green);
+    color: var(--color-black);
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-3);
+}
+
+.current-plan__name {
+    font-size: var(--text-xl);
+    color: var(--color-xp-yellow);
+    margin-bottom: var(--space-2);
+}
+
+.current-plan__status {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+}
+
+.status-active {
+    color: var(--color-stamina-green);
+}
+
+.status-canceled,
+.status-past_due {
+    color: var(--color-health-red);
+}
+
+.current-plan__cancel {
+    color: var(--color-retro-orange);
+    margin-bottom: var(--space-3);
+}
+
+/* Pricing Grid */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-5);
+    margin-bottom: var(--space-8);
+}
+
+/* Pricing Card */
+.pricing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-6);
+}
+
+.pricing-card--popular {
+    border-color: var(--color-xp-yellow);
+    transform: scale(1.05);
+}
+
+.pricing-card--current {
+    border-color: var(--color-stamina-green);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-xp-yellow);
+    color: var(--color-black);
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-3);
+    white-space: nowrap;
+}
+
+.current-badge {
+    position: absolute;
+    top: -12px;
+    right: var(--space-3);
+    background-color: var(--color-stamina-green);
+    color: var(--color-black);
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2);
+}
+
+.pricing-card__name {
+    font-size: var(--text-lg);
+    color: var(--color-xp-yellow);
+    margin-bottom: var(--space-3);
+}
+
+.pricing-card__price {
+    margin-bottom: var(--space-5);
+}
+
+.price-amount {
+    font-family: var(--font-pixel);
+    font-size: var(--text-2xl);
+    color: var(--text-primary);
+}
+
+.pricing-card__features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: var(--space-5);
+    flex: 1;
+    text-align: left;
+}
+
+.pricing-card__features li {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: var(--text-sm);
+}
+
+.feature--included {
+    color: var(--color-stamina-green);
+}
+
+.feature--excluded {
+    color: var(--text-muted);
+}
+
+/* FAQ */
+.pricing-faq {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.pricing-faq h3 {
+    font-size: var(--text-lg);
+    color: var(--color-xp-yellow);
+    margin-bottom: var(--space-5);
+    text-align: center;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-4);
+}
+
+.faq-item h4 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-2);
+}
+
+.faq-item p {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    .pricing-card--popular {
+        transform: none;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+}
